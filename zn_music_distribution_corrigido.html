@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#12091f">
+<title>ZN Music Distribution</title>
+<style>
+:root{--bg:#0b0712;--panel:#171023;--panel2:#211532;--purple:#9b5cff;--violet:#7137d8;--pink:#d28bff;--text:#f7f1ff;--muted:#b9abc9;--line:#38264f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#462078 0%,#170d25 38%,var(--bg) 75%);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input{font:inherit}.hidden{display:none!important}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px}.login{width:min(100%,410px);background:rgba(23,16,35,.94);border:1px solid #57377b;border-radius:26px;padding:34px;box-shadow:0 0 65px #8b45ff22}
+.logo{width:62px;height:62px;border-radius:19px;background:linear-gradient(135deg,#c28aff,#7137d8);display:grid;place-items:center;font-weight:950;font-size:21px;color:white;box-shadow:0 0 30px #9b5cff66;margin-bottom:20px}
+h1{font-size:27px;margin:0 0 8px;letter-spacing:-.7px}.sub{color:var(--muted);margin:0 0 26px;line-height:1.5;font-size:14px}
+label{display:block;color:#ded0ef;font-size:13px;margin:16px 0 8px}input{width:100%;background:#100b19;border:1px solid var(--line);color:white;border-radius:12px;padding:14px;outline:none}input:focus{border-color:var(--pink);box-shadow:0 0 0 3px #9b5cff22}
+.primary{width:100%;border:0;border-radius:12px;padding:14px;background:linear-gradient(100deg,#8a4df5,#7137d8);color:white;font-weight:800;margin-top:22px;cursor:pointer;box-shadow:0 8px 25px #7137d844}.primary:hover,.open:hover{filter:brightness(1.13);transform:translateY(-1px)}
+.error{color:#ff9db8;font-size:13px;min-height:18px;margin-top:12px}.footnote{font-size:11px;color:#8e7da1;margin-top:20px;line-height:1.5}
+header{position:sticky;top:0;z-index:5;background:#100a19eF;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{max-width:1120px;margin:auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.5px}.brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#c28aff,#7137d8);display:grid;place-items:center;font-size:13px}
+.logout{background:#211532;color:#e8d9fa;border:1px solid var(--line);padding:9px 13px;border-radius:10px;cursor:pointer}
+main{max-width:1120px;margin:auto;padding:40px 22px 70px}.hero{padding:34px 0 25px}.eyebrow{color:#c99aff;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800}.hero h1{font-size:clamp(30px,5vw,48px);letter-spacing:-1.5px;margin:10px 0}.hero p{color:var(--muted);max-width:680px;line-height:1.65;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 30px}.stat{background:#1b1228;border:1px solid var(--line);padding:15px;border-radius:15px}.stat b{display:block;font-size:20px;color:#d4b1ff}.stat span{font-size:12px;color:var(--muted)}
+.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:28px 0 18px}.toolbar h2{margin:0;font-size:20px}.search{max-width:270px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.card{background:linear-gradient(145deg,#211532,#150f20);border:1px solid #3d2a54;border-radius:20px;padding:22px;display:flex;flex-direction:column;min-height:340px;transition:.2s}.card:hover{border-color:#9861d4;box-shadow:0 12px 35px #0005;transform:translateY(-3px)}
+.card-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px}.platform{font-size:21px;font-weight:900;letter-spacing:-.5px;margin:0;line-height:1.2}.tag{font-size:10px;color:#e4ceff;background:#4b2b70;padding:6px 9px;border-radius:99px;white-space:nowrap}.desc{color:var(--muted);font-size:13px;line-height:1.55;margin:14px 0}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 16px}.fact{background:#120c1b;border:1px solid #30203f;border-radius:12px;padding:11px}.fact small{display:block;color:#9e8caf;font-size:10px;text-transform:uppercase;letter-spacing:.8px}.fact strong{display:block;margin-top:5px;font-size:14px;color:#eadbff}
+ul{padding-left:18px;margin:0 0 18px;color:#c8bad8;font-size:12px;line-height:1.7}.open{margin-top:auto;text-decoration:none;text-align:center;display:block;background:linear-gradient(100deg,#9250e8,#6931c3);color:white;padding:12px;border-radius:11px;font-weight:800;font-size:13px;transition:.2s}
+.notice{margin-top:24px;padding:16px 18px;background:#1a1224;border:1px solid #49335e;border-radius:15px;color:#c6b6d6;font-size:12px;line-height:1.65}.notice b{color:#e6d4ff}
+footer{text-align:center;color:#8e7da1;font-size:11px;padding:20px}
+@media(max-width:700px){.cards{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}.toolbar{align-items:stretch;flex-direction:column}.search{max-width:none}.hero{padding-top:25px}.login{padding:27px}}
+.accent{color:#c18aff}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.empty{text-align:center;color:var(--muted);font-size:14px;margin:28px 0 0}
+button:focus-visible,a:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.card:hover,.primary:hover,.open:hover{transform:none}}
+</style>
+</head>
+<body>
+<section id="loginScreen" class="login-wrap">
+  <form class="login" id="loginForm">
+    <div class="logo">ZN</div>
+    <div class="eyebrow">Acesso exclusivo</div>
+    <h1>ZN MUSIC</h1>
+    <p class="sub">Entre para explorar distribuidoras musicais gratuitas e descobrir onde lançar suas músicas.</p>
+    <label for="username">Usuário</label>
+    <input id="username" autocomplete="username" placeholder="Digite seu usuário" required>
+    <label for="password">Senha</label>
+    <input id="password" type="password" autocomplete="current-password" placeholder="Digite sua senha" required>
+    <button class="primary" type="submit">Entrar no painel</button>
+    <div id="error" class="error" aria-live="polite"></div>
+    <div class="footnote">ZN MUSIC DISTRIBUTION · Painel demonstrativo</div>
+  </form>
+</section>
+
+<div id="app" class="hidden">
+<header><div class="nav">
+  <div class="brand"><div class="brand-mark">ZN</div><span>ZN MUSIC DISTRIBUTION</span></div>
+  <button class="logout" id="logout" type="button">Sair</button>
+</div></header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">Seu som, o mundo inteiro</div>
+    <h1 tabindex="-1">Distribua sua música.<br><span class="accent">Construa seu legado.</span></h1>
+    <p>Todas as opções abaixo permitem criar conta sem pagar. As distribuidoras levam músicas a lojas digitais; as plataformas de publicação direta permitem compartilhar música dentro do próprio serviço.</p>
+  </section>
+  <section class="stats">
+    <div class="stat"><b>10</b><span>Plataformas listadas</span></div>
+    <div class="stat"><b>R$ 0</b><span>Taxa inicial nas opções listadas*</span></div>
+    <div class="stat"><b>100%</b><span>Você mantém os direitos autorais conforme os termos de cada serviço</span></div>
+  </section>
+  <div class="toolbar"><h2>Distribuidoras disponíveis</h2><label class="sr-only" for="search">Buscar plataforma</label><input class="search" id="search" type="search" placeholder="Buscar plataforma..." autocomplete="off"></div>
+  <section class="cards" id="cards">
+    <article class="card" data-name="routenote route note">
+      <div class="card-top"><h3 class="platform">RouteNote</h3><span class="tag">Plano grátis</span></div>
+      <p class="desc">Uma opção conhecida para artistas independentes que querem lançar singles, EPs e álbuns em lojas e serviços de streaming.</p>
+      <div class="facts">
+        <div class="fact"><small>Você recebe</small><strong>85% da receita líquida</strong></div>
+        <div class="fact"><small>Taxa inicial</small><strong>US$ 0</strong></div>
+      </div>
+      <ul><li>Uploads e artistas ilimitados no plano Free.</li><li>Distribuição para serviços digitais e lojas parceiras.</li><li>Plano Premium opcional para ficar com 100% da receita de streaming e downloads.</li></ul>
+      <a class="open" href="https://www.routenote.com/" target="_blank" rel="noopener">Abrir RouteNote<span class="sr-only"> (abre em nova aba)</span> ↗</a>
+    </article>
+
+    <article class="card" data-name="onerpm one rpm">
+      <div class="card-top"><h3 class="platform">ONErpm</h3><span class="tag">Sem taxa inicial</span></div>
+      <p class="desc">Distribuidora com ferramentas de lançamento, análise e divulgação. A plataforma trabalha com participação na receita gerada pela música.</p>
+      <div class="facts">
+        <div class="fact"><small>Streaming</small><strong>85% para o artista</strong></div>
+        <div class="fact"><small>YouTube</small><strong>70% para o artista</strong></div>
+      </div>
+      <ul><li>Cadastro e distribuição sem taxa inicial.</li><li>Painel de estatísticas e relatórios.</li><li>Smart links e ferramentas de pré-save.</li><li>Para receber, é necessário configurar um meio de pagamento aceito.</li></ul>
+      <a class="open" href="https://onerpm.com/pt/" target="_blank" rel="noopener">Abrir ONErpm<span class="sr-only"> (abre em nova aba)</span> ↗</a>
+    </article>
+
+    <article class="card" data-name="freshtunes fresh tunes">
+      <div class="card-top"><h3 class="platform">FreshTunes</h3><span class="tag">Plano Basic grátis</span></div>
+      <p class="desc">Serviço voltado a artistas independentes, com distribuição para plataformas digitais e ferramentas para acompanhar lançamentos.</p>
+      <div class="facts">
+        <div class="fact"><small>Streaming Basic</small><strong>100% dos royalties</strong></div>
+        <div class="fact"><small>Entrega no Basic</small><strong>Até 30 dias</strong></div>
+      </div>
+      <ul><li>Plano Basic sem mensalidade.</li><li>Entrega de lançamentos no Basic pode levar até 30 dias.</li><li>No Basic, há comissão sobre royalties de compositor, Content ID e UGC.</li><li>Os termos preveem regras de atividade da conta; leia antes de aderir.</li></ul>
+      <a class="open" href="https://freshtunes.com/" target="_blank" rel="noopener">Abrir FreshTunes<span class="sr-only"> (abre em nova aba)</span> ↗</a>
+    </article>
+
+    <article class="card" data-name="soundon sound on tiktok">
+      <div class="card-top"><h3 class="platform">SoundOn</h3><span class="tag">Plano Lite grátis</span></div>
+      <p class="desc">Plataforma de distribuição e promoção ligada ao ecossistema TikTok, com plano de entrada sem custo mensal.</p>
+      <div class="facts">
+        <div class="fact"><small>Você recebe</small><strong>90% da receita de streaming</strong></div>
+        <div class="fact"><small>Taxa mensal Lite</small><strong>US$ 0</strong></div>
+      </div>
+      <ul><li>Plano Lite com 1 artista principal.</li><li>Não inclui YouTube Content ID; os planos pagos incluem.</li><li>Acesso ao Spotify Discovery Mode, conforme disponibilidade. A Spotify cobra comissão sobre os streams nesse modo.</li><li>Confira os detalhes do plano e as lojas disponíveis antes de enviar seu lançamento.</li></ul>
+      <a class="open" href="https://www.soundon.global/?lang=pt-BR" target="_blank" rel="noopener">Abrir SoundOn<span class="sr-only"> (abre em nova aba)</span> ↗</a>
+    </article>
+
+    <article class="card" data-name="indiefy">
+      <div class="card-top"><h3 class="platform">Indiefy</h3><span class="tag">Grátis com limites</span></div>
+      <p class="desc">Distribuidora para artistas independentes, com plano gratuito de entrada e ferramentas para gerenciar lançamentos.</p>
+      <div class="facts">
+        <div class="fact"><small>Plano grátis</small><strong>Só singles, com limite mensal</strong></div>
+        <div class="fact"><small>Artista recebe</small><strong>85% dos royalties</strong></div>
+      </div>
+      <ul><li>Distribuição para lojas digitais selecionadas no plano Basic.</li><li>Editor de capa e painel de lançamentos.</li><li>O plano gratuito tem entrega mais lenta (até 21 dias) e pagamento mínimo de US$ 100.</li><li>Content ID e algumas lojas ficam nos planos pagos.</li></ul>
+      <a class="open" href="https://indiefy.net/" target="_blank" rel="noopener">Abrir Indiefy<span class="sr-only"> (abre em nova aba)</span> ↗</a>
+    </article>
+
+    <article class="card" data-name="winamp for artists">
+      <div class="card-top"><h3 class="platform">Winamp for Artists</h3><span class="tag">Essential grátis</span></div>
+      <p class="desc">Painel para distribuir músicas e acompanhar receitas, com ferramentas adicionais de direitos autorais e YouTube Content ID.</p>
+      <div class="facts">
+        <div class="fact"><small>Plano Essential</small><strong>€ 0</strong></div>
+        <div class="fact"><small>Artista recebe</small><strong>80% a 100%, conforme o plano</strong></div>
+      </div>
+      <ul><li>Plano Essential gratuito, com distribuição, coleta de direitos autorais e YouTube Content ID.</li><li>Planos pagos (preços sem IVA): Distribution+ a € 5,99/mês, com 100% dos royalties de streaming; Fan a € 15,99/mês; Ultra a € 19,99/mês, com gerente de conta dedicado.</li></ul>
+      <a class="open" href="https://winamp.com/artists/distribution" target="_blank" rel="noopener">Abrir Winamp for Artists<span class="sr-only"> (abre em nova aba)</span> ↗</a>
+    </article>
+
+    <article class="card" data-name="freecords">
+      <div class="card-top"><h3 class="platform">Freecords</h3><span class="tag">Cadastro grátis</span></div>
+      <p class="desc">Plataforma para artistas com página de perfil, comunidade, divulgação e opções de distribuição para serviços de streaming.</p>
+      <div class="facts">
+        <div class="fact"><small>Cadastro</small><strong>Grátis</strong></div>
+        <div class="fact"><small>Distribuição externa</small><strong>Grátis, segundo o site</strong></div>
+      </div>
+      <ul><li>Upload e perfil de artista gratuitos na plataforma.</li><li>Distribuição para mais de 100 plataformas, anunciada como gratuita.</li><li>O site anuncia que o artista mantém 100% dos royalties na distribuição.</li><li>Serviços opcionais podem ser pagos: confira a aba Pricing da sua conta antes de contratar.</li></ul>
+      <a class="open" href="https://www.freecords.com/" target="_blank" rel="noopener">Abrir Freecords<span class="sr-only"> (abre em nova aba)</span> ↗</a>
+    </article>
+
+    <article class="card" data-name="audiomack">
+      <div class="card-top"><h3 class="platform">Audiomack</h3><span class="tag">100% grátis</span></div>
+      <p class="desc">Plataforma de música e descoberta onde artistas podem publicar faixas e álbuns diretamente para ouvintes, sem pagar pela hospedagem.</p>
+      <div class="facts">
+        <div class="fact"><small>Upload</small><strong>Grátis e ilimitado</strong></div>
+        <div class="fact"><small>Painel do artista</small><strong>Grátis</strong></div>
+      </div>
+      <ul><li>Hospedagem gratuita de músicas e álbuns dentro do Audiomack.</li><li>Painel com estatísticas de audiência.</li><li>Possibilidade de enviar faixas para consideração em Trending.</li><li><b>Não envia automaticamente para Spotify ou Apple Music.</b></li></ul>
+      <a class="open" href="https://audiomack.com/" target="_blank" rel="noopener">Abrir Audiomack<span class="sr-only"> (abre em nova aba)</span> ↗</a>
+    </article>
+
+    <article class="card" data-name="bandcamp">
+      <div class="card-top"><h3 class="platform">Bandcamp</h3><span class="tag">Conta de artista grátis</span></div>
+      <p class="desc">Uma plataforma para publicar e vender músicas diretamente aos fãs, oferecendo controle sobre o preço e a página do artista.</p>
+      <div class="facts">
+        <div class="fact"><small>Criar conta</small><strong>Grátis</strong></div>
+        <div class="fact"><small>Comissão</small><strong>Sobre vendas</strong></div>
+      </div>
+      <ul><li>Publicação de faixas e álbuns na sua página.</li><li>Você escolhe o preço ou pode oferecer música gratuitamente.</li><li>Artistas podem vender diretamente aos fãs.</li><li>A plataforma retém uma porcentagem quando há vendas; não distribui para Spotify ou Apple Music.</li></ul>
+      <a class="open" href="https://bandcamp.com/" target="_blank" rel="noopener">Abrir Bandcamp<span class="sr-only"> (abre em nova aba)</span> ↗</a>
+    </article>
+
+    <article class="card" data-name="soundcloud">
+      <div class="card-top"><h3 class="platform">SoundCloud</h3><span class="tag">Plano Basic grátis</span></div>
+      <p class="desc">Plataforma para publicar, compartilhar e descobrir músicas, com perfil de artista e interação direta com ouvintes.</p>
+      <div class="facts">
+        <div class="fact"><small>Upload grátis</small><strong>Até 2 horas</strong></div>
+        <div class="fact"><small>Conta Basic</small><strong>Grátis</strong></div>
+      </div>
+      <ul><li>Envio de músicas e criação de perfil público.</li><li>Compartilhamento de faixas e interação com ouvintes.</li><li>Limite de duas horas de áudio no plano gratuito.</li><li><b>A distribuição para Spotify e outras lojas exige plano pago.</b></li></ul>
+      <a class="open" href="https://soundcloud.com/" target="_blank" rel="noopener">Abrir SoundCloud<span class="sr-only"> (abre em nova aba)</span> ↗</a>
+    </article>
+  </section>
+  <p id="noResults" class="empty hidden" role="status">Nenhuma plataforma encontrada. Tente outro nome ou termo.</p>
+  <div class="notice"><b>Importante:</b> todas as 10 opções permitem criar conta sem pagar, mas nem todas distribuem para Spotify e Apple Music de graça. As três plataformas de publicação direta (Audiomack, Bandcamp e SoundCloud) não enviam suas músicas automaticamente para essas lojas. Algumas distribuidoras ficam com uma parte dos royalties e aplicam condições diferentes a YouTube, Content ID e outras receitas. Valores e regras podem mudar; confirme tudo nos links oficiais antes de lançar. *Sem taxa inicial, conforme os planos citados; podem existir serviços opcionais pagos.</div>
+  <div class="notice"><b>Dica de segurança:</b> use apenas músicas, beats, samples e artes que você criou ou tem autorização para distribuir. Leia os termos e confira a idade mínima e as regras de cadastro de cada serviço.</div>
+</main>
+<footer>ZN MUSIC DISTRIBUTION · Feito para artistas independentes</footer>
+</div>
+<script>
+// Login demonstrativo: as credenciais ficam visíveis no código-fonte. Para proteção real, valide no servidor.
+const form = document.getElementById('loginForm');
+const userInput = document.getElementById('username');
+const passInput = document.getElementById('password');
+const errorBox = document.getElementById('error');
+const loginScreen = document.getElementById('loginScreen');
+const app = document.getElementById('app');
+const heroTitle = document.querySelector('.hero h1');
+const searchInput = document.getElementById('search');
+const noResults = document.getElementById('noResults');
+const cards = Array.from(document.querySelectorAll('.card'));
+
+form.addEventListener('submit', function (e) {
+  e.preventDefault();
+  const user = userInput.value.trim();
+  const pass = passInput.value;
+  if (user === 'znisback' && pass === '7') {
+    errorBox.textContent = '';
+    userInput.removeAttribute('aria-invalid');
+    passInput.removeAttribute('aria-invalid');
+    loginScreen.classList.add('hidden');
+    app.classList.remove('hidden');
+    heroTitle.focus();
+  } else {
+    errorBox.textContent = 'Usuário ou senha incorretos. Tente novamente.';
+    userInput.setAttribute('aria-invalid', 'true');
+    passInput.setAttribute('aria-invalid', 'true');
+    passInput.focus();
+  }
+});
+
+document.getElementById('logout').addEventListener('click', () => {
+  app.classList.add('hidden');
+  loginScreen.classList.remove('hidden');
+  form.reset();
+  errorBox.textContent = '';
+  searchInput.value = '';
+  filterCards('');
+  window.scrollTo(0, 0);
+  userInput.focus();
+});
+
+function filterCards(term) {
+  let visible = 0;
+  cards.forEach(card => {
+    const match = card.dataset.name.includes(term);
+    card.classList.toggle('hidden', !match);
+    if (match) visible++;
+  });
+  noResults.classList.toggle('hidden', visible > 0);
+}
+
+searchInput.addEventListener('input', function () {
+  filterCards(this.value.toLowerCase().trim());
+});
+</script>
+</body>
+</html>
